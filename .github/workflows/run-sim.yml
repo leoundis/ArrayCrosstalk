@@ -1,0 +1,29 @@
+name: Run Octave Array Simulation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GNU Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y octave
+
+      - name: Run array simulation
+        run: octave --no-gui --no-window-system --eval "run('sim_crosstalk.m');"
+
+      - name: Upload simulation output
+        uses: actions/upload-artifact@v4
+        with:
+          name: octave-simulation-output
+          path: simulation_results.mat
